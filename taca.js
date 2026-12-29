@@ -56,7 +56,7 @@ function tacaT(o={}){const o7=17,c=o.c||C(),E=V.E,me=c.i===G.me,L=(o.L||elencoT(
  return Q}
 
 {const s1=stadium;stadium=function(c,...a){if(EST.dono&&c!==EST.dono)EST.dono=null;return s1.call(this,c,...a)}}
-
+/* ---------- quando acontece: título de verdade na carreira ---------- */
 const titN=t=>String(t).replace(/ \d{4}$/,''),cupT=n=>{const i=(G.cups||[]).findIndex(c=>c.n===n);return i===1?'k':i>=0?'c':'l'};
 /* junta os títulos novos e mostra uma festa só, com a taça do mais importante */
 function festaT(L){if(L)TCH.q.push(...L);clearTimeout(TCH.t);TCH.t=setTimeout(()=>{if(!TCH.q.length||!G)return;if(ADM.par)return;if(LV){TCH.t=setTimeout(festaT,900);return}const Q=TCH.q.splice(0),v={k:3,l:2,c:1},m=Q.slice().sort((a,b)=>v[b.tp]-v[a.tp])[0],T=()=>filme(tacaT({...m,n:[...new Set(Q.map(q=>q.n))].sort((a,b)=>(b===m.n)-(a===m.n)).join(' e ')}).concat(dancaT({tit:1,tp:m.tp,L:m.L})),{ctx:'page',fim:TCH.fim});const f=TCH.fim;if(m.me!==G.me){TCH.fim=null;f&&f();return}T();TCH.fim=null},40)}

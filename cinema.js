@@ -143,7 +143,7 @@ CIN.ruido=E=>{if(E.NX)return E.NX;const n=256,g=E.g,r=rnd(91),cam=(c,s)=>{const 
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=y*n+x,X=y*n+(x+1)%n,Y=((y+1)%n)*n+x,k=i*4;d[k]=fi[i]*255;d[k+1]=Math.max(0,Math.min(255,(fb[i]-.5)*1.9*255+127));d[k+2]=Math.max(0,Math.min(255,127+(fi[i]-fi[X])*340));d[k+3]=Math.max(0,Math.min(255,127+(fi[i]-fi[Y])*340))}
  const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,n,n,0,g.RGBA,g.UNSIGNED_BYTE,d);g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);
  const an=g.getExtension('EXT_texture_filter_anisotropic');if(an)g.texParameterf(g.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,g.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));return E.NX=t};
-
+/* ---------- gramado: lâmina, relevo, brilho rasteiro e tufos de verdade perto da câmera ---------- */
 CIN.gra=E=>E.GP||(E.GP=CIN.pr(E.g,`#version 300 es
 precision highp float;in vec2 t;in vec3 w;in float f;out vec4 o;uniform sampler2D X,N;uniform vec3 Y,F,L,A,D;uniform vec4 C;uniform vec2 G;uniform float H,Mo,T;
 void main(){vec2 p=w.xz;float per=smoothstep(26.,5.,f),tu=0.;

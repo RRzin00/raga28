@@ -2,11 +2,12 @@
 const ADM={ow:null,ab:0,sec:'filmes',y:0,vis:null,L:[],i:0,nx:null,seq:0,vl:1,de:'',s0:null},AL={t:0,d:{},an:0,yw:0,pt:0,zm:1};
 /* quem é o dono: a própria página responde. O resultado fica guardado para o botão aparecer na hora */
 const adLS=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
-ADM.ow=false;
+ADM.ow=adLS('dfc-adm')==='1'?true:null;
+(async()=>{try{if(!window.claude||!claude.use)return;const u=await claude.use('user');if(!u)return;ADM.ow=!!await u.isOwner();adLS('dfc-adm',ADM.ow?1:0);if(MN&&$('menu').querySelector('.min')){$('menu').querySelector('.adb0')?.remove();adBotao()}}catch(e){console.warn(e)}})();
 const adI=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,ADIC='<path d="M12 2.500l8 3v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10v-6zM8.500 12l2.500 2.500 4.500-5"/>',ADPL='<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>';
 function adBotao(){const f=$('menu').querySelector('.mpe');if(f&&ADM.ow)f.insertAdjacentHTML('afterbegin','<button class="adb0" data-a="adm"><b>Modo admin</b></button>')}
 /* se a página não conseguir dizer quem é o dono, cinco toques na versão abrem o modo */
-const adMenu=()=>{};
+function adMenu(){adBotao();let n=0,t=0;const f=$('menu').querySelector('footer');if(f)f.onclick=()=>{const q=Date.now();n=q-t<900?n+1:1;t=q;if(n>4&&ADM.ow!==false){n=0;ADM.ow=true;adLS('dfc-adm',1);A.adm()}}}
 {const o0=INFO.opt;INFO.opt=()=>ADM.ow&&!LV?o0().replace('</h1>','</h1><button class="adop" data-a="adm">'+adI(ADIC)+'Modo admin</button>'):o0()}
 
 /* ---------- guardar e devolver a carreira: assistir não muda nada ---------- */
@@ -33,18 +34,18 @@ const adCam=(n,k)=>({n,jg:1,pd:k==='pc'?1:0,df:k==='pc'?0:1,f:fim=>{const s={me:
 {const m0=meioT;meioT=function(s){if(ADM.cmf){const f=ADM.cmf;ADM.cmf=null;LV=null;return f()}return m0(s)}}
 /* jogadores para mostrar: o melhor até certa nota, fora do seu time */
 const adPeg=o=>PL.filter(p=>p.c>=0&&p.c!==G.me&&p.o<=o&&p.p!=='G').sort((a,b)=>b.o-a.o)[0]||adRef(),adIdo=()=>{const s=IDV[rN(C())];return PL.filter(p=>p.c>=0&&p.c!==G.me&&s&&s.has(rN(p))).sort((a,b)=>b.o-a.o)[0]||SQ().slice().sort((a,b)=>b.o-a.o)[0]};
-const ADFIL=[adG('Noite de Gala completa'),adG(`Só: Craque de Ouro`,'b'),adG(`Só: Melhor do Ano`,'t'),adG(`Só: Artilheiro de Ouro`,'c'),adF('Embarque do time',()=>vooT('Copa fora de casa',{so:'ida'})),adF('Pouso do time',()=>vooT(esc(C().n),{so:'volta'})),adF('Viagem completa',()=>vooT('Jogo fora de casa')),adF('Viagem de férias',()=>vooT('Rumo a Paris',{gente:[],sd:1})),adF('Craque chega de avião',()=>{const p=adPeg(99);return apreT(p,{de:p.c,av:1,semId:1})}),adF('Bom reforço chega de carro',()=>{const p=adPeg(84);return apreT(p,{de:p.c,av:0,semId:1})}),adF('Reforço comum',()=>{const p=adPeg(77);return apreT(p,{de:p.c,av:1,semId:1})}),adF('Reforço desconhecido',()=>{const p=adPeg(71);return apreT(p,{de:p.c,av:0,semId:1})}),adF('A volta do ídolo',()=>{const p=adIdo();return idoloT(p,{de:p.c,idolo:idoloDe(p)||{real:1}})}),adF('Você no novo clube',()=>apreT(PC(),{av:1,eu:1,semId:1,s:'Você no novo clube'}),{pd:1}),adF('Você volta como ídolo',()=>idoloT(PC(),{eu:1,idolo:{real:1}}),{pd:1}),adF('Posse do novo dirigente',posseT,{df:1}),
+const ADFIL=[adG('Noite de Gala completa'),adG(`Só: ${NX('Bola de Ouro')}`,'b'),adG(`Só: ${NX('The Best')}`,'t'),adG(`Só: ${NX('Chuteira de Ouro')}`,'c'),adF('Embarque do time',()=>vooT('Copa fora de casa',{so:'ida'})),adF('Pouso do time',()=>vooT(esc(C().n),{so:'volta'})),adF('Viagem completa',()=>vooT('Jogo fora de casa')),adF('Viagem de férias',()=>vooT('Rumo a Paris',{gente:[],sd:1})),adF('Craque chega de avião',()=>{const p=adPeg(99);return apreT(p,{de:p.c,av:1,semId:1})}),adF('Bom reforço chega de carro',()=>{const p=adPeg(84);return apreT(p,{de:p.c,av:0,semId:1})}),adF('Reforço comum',()=>{const p=adPeg(77);return apreT(p,{de:p.c,av:1,semId:1})}),adF('Reforço desconhecido',()=>{const p=adPeg(71);return apreT(p,{de:p.c,av:0,semId:1})}),adF('A volta do ídolo',()=>{const p=adIdo();return idoloT(p,{de:p.c,idolo:idoloDe(p)||{real:1}})}),adF('Você no novo clube',()=>apreT(PC(),{av:1,eu:1,semId:1,s:'Você no novo clube'}),{pd:1}),adF('Você volta como ídolo',()=>idoloT(PC(),{eu:1,idolo:{real:1}}),{pd:1}),adF('Posse do novo dirigente',posseT,{df:1}),
  adF('Campeão do campeonato',()=>tacaT({n:lg(C().lg).n,tp:'l'})),adF('Campeão da copa',()=>tacaT({n:G.cups[0]?G.cups[0].n:'Copa',tp:'c'})),adF('Campeão continental',()=>tacaT({n:G.cups[1]?G.cups[1].n:'Copa continental',tp:'k'})),adF('Dança do título',()=>dancaT({tit:1,tp:'c'})),adF('Dança do clássico',()=>dancaT({riv:'Rival'})),adF('Entrevista na vitória',()=>entreT({op:CB[adRef().c],g:3,u:0,w:1,mv:SQ()[0],eu:G.pc?{g:1,rt:8,as:0}:null},['gol',G.pc?'jgo':'vit'])),adF('Entrevista na derrota',()=>entreT({op:CB[adRef().c],g:0,u:2,w:-1,mv:SQ()[0],eu:G.pc?{g:0,rt:5,as:0}:null},['der'])),adF('Campeão da Copa Raga',()=>tacaT({n:'Copa Raga',tp:'c',cu:1})),
  adCam('Camarote: querem seu jogador','quer'),adCam('Camarote: pedem empréstimo','leva'),adCam('Camarote: oferecem jogador','vende'),adCam('Camarote: propõem troca','troca'),adCam('Camarote: convite de emprego','cargo'),adCam('Camarote: querem você','pc')];
 A.adx=()=>{$('sheet').hidden=true};
 /* espera a folha fechar */
 const adEsp=f=>{const q=setInterval(()=>{if($('sheet').hidden){clearInterval(q);f()}},120)};
-
+/* jogos curtos: abrem de verdade, sem gastar energia nem valer prêmio */
 const adJ=(n,f,x={})=>({n,jg:1,f:fim=>{ADM.jf=fim;f()},...x}),adJx=()=>{const f=ADM.jf;ADM.jf=null;V.stop();SFX.quiet();f&&f()};
 {const a=tFim,b=tSai,c=autF,d=fvFim;tFim=T=>{if(ADM.jf){TG=null;return adJx()}return a(T)};tSai=T=>{if(ADM.jf){TG=null;return adJx()}return b(T)};autF=T=>{if(ADM.jf){TG=null;return adJx()}return c(T)};fvFim=()=>{if(ADM.jf){FV=null;return adJx()}return d()};const s0=A.fvsai;A.fvsai=()=>{if(ADM.jf){FV=null;return adJx()}s0()};const l0=A.leave;A.leave=v=>{if(ADM.jf){DC={};return adJx()}return l0.call(A,v)}}
 const ADTRE=[...Object.keys(TGS).map(k=>adJ(TGS[k][0],()=>tGo(k,{}))),adJ('Treino aberto com a torcida',()=>tGo('con',{ab:'gra'})),adJ('Desafio de um fã',()=>tGo('emb',{des:9})),adJ('Tarde de autógrafos',()=>A.faut()),adJ('Futevôlei na praia',()=>A.fvgo('0')),adJ('Balada na pista',()=>clubN(0)),adJ('Balada no camarote',()=>clubN(1))];
 
-
+/* ---------- lances: um campo só seu, com o motor de verdade ---------- */
 const adZ=(s,L=[])=>{s.limpaMuro();s.cj=s.vr=s.juiz=s.fkc=s.fkb=s.refT=s.duv=s.dvF=s.psL=null;s.fkj=s.vok=0;JUZ.fecha();s.wait=0;s.goal=s.rep=s.ask=s.next=s.rp=s.runUp=s.so=null;s.over=false;s.t=20;s.half=0;s.min5=10;s.score=[0,0];s.scorers.length=0;s.buf=null;s.pro=s.mar=s.held=s.tpc=s.post=0;s.dr9=[[],[]];s.semU=0;let n=0;
  for(const p of s.P){p.vx=p.vz=p.v=p.ft=p.yc=p.dive=p.fc=p.tk=p.kv=p.jy=p.le=p.mao=0;p.sl=p.lun=p.est=p.fi=p.cd=p.adt=p.run=p.pro=p.pot=p.jt=p.wall=p.jk=p.kt=0;p.pl=p.po=p.def=p.ds=p.gp=p.ast=p.f2=p.v2=null;p.sg=1;p.dt=9;p.off=false;if(p.r==='G'){p.x=-p.d*51.4;p.z=0;p.ry=p.d*1.57}else{p.off=true;p.x=p.d*-20;p.z=33;n++}}
  const b=s.b;b.net=0;b.o=b.to=b.pas=b.sht=b.fl=b.lt=null;b.vx=b.vy=b.vz=b.sp=b.son=b.trv=0;b.y=.11;s.ui=AL.ui={x:0,z:0};s.trk=0;MV.skipRep&&MV.replaying&&MV.replaying()&&MV.skipRep();MV.jump=1;AL.ju=0};

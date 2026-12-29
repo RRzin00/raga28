@@ -1,4 +1,4 @@
-
+/* Modelos finos: cantos arredondados, folhagem em tufos, bola com gomos de verdade e um estádio novo com torcedores, cadeiras, cobertura e placas. */
 Eng.prototype.bv=1;
 /* caixa com canto chanfrado e brilho arredondado. s: tamanho final */
 const CHF={};

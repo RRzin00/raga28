@@ -34,7 +34,7 @@ S.lances=function(dt){const b=this.b,o=b.o,me=this.me;if(!this.manual||!this.ctl
  const i=this.ui,mx=i&&H(i.x,i.z)>.15;this.idl=mx||this.carga!=null||this.jt0?0:(this.idl||0)+dt;const meu=o?o.k===me:b.lt?b.lt.k===me:true;this.uT0-=dt;if(this.uk==='atk')this.per=meu?0:(this.per||0)+dt;else if(o&&o===this.u){this.uk='atk';this.uT0=Math.max(this.uT0,9)}
  if(this.uT0<=0&&!(o===this.u&&this.u.x*this.u.d>30&&this.uT0>-4)||this.per>1.3||this.idl>4.5||this.uk==='def'&&meu&&o&&o!==this.u&&this.uT0<8||this.pc&&this.uk==='atk'&&o&&o!==this.u&&this.uT0<10)this.uFim()};
 S.step=function(dt){if(!this.jg)return st0.call(this,dt);if(this.sa&&!this.over)this.lances(dt);const r=st0.call(this,dt);if(this.semU)this.u=null;return r};
-
+/* toque curto no Chutar abre a mira; pedir a bola funciona de verdade */
 S.uAct=function(a,v){if(!this.jg)return ac0.call(this,a,v);const p=this.u,b=this.b;this.idl=0;if(a==='mira'){if(!p||b.o!==p||this.wait>0||this.goal||this.ask||p.r==='G'||this.rep)return;const d=H(p.d*52.5-p.x,p.z);if(d>30)return ac0.call(this,'chu',.6);if(this.ctl<2)this.uFim();return this.pede(p)}
  if(a==='pas'&&p&&b.o&&b.o!==p&&b.o.k===this.me&&b.o.r!=='G'&&!b.o.pl&&!this.rep&&this.wait<=0&&!this.goal&&!this.ask){const o=b.o,l=H(o.x-p.x,o.z-p.z);if(l<42&&p.x*p.d<this.linha(p.k)+.3)this.arma(o,.12,()=>this.manda(o,p,l>27?1:(p.x-o.x)*p.d>2&&p.v>4?2:0));return}
  return ac0.call(this,a,v)};

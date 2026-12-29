@@ -1,4 +1,4 @@
-
+/* Juiz: discutir depois do cartão amarelo e VAR que confere impedimento e falta de verdade antes de valer o gol. */
 const JUZ={F:[1.3,3.2,1.7],on:()=>!(G&&G.opt.varo===0),vivo:s=>MV.sim===s&&!!LV&&LV.s===s&&!MV.flat&&!!V.E&&!s.HU&&!s.conv&&!s.so,
 /* corpo do juiz */
 P:{par:{lean:.02,al:[.05,.14,.35],ar:[.05,.14,.35]},car:{lean:-.02,al:[.02,.16,.3],ar:[-2.86,.16,.12]},ouv:{lean:.03,al:[-.35,.16,1.35],ar:[-1.25,1.02,2.3]},ouvE:{lean:.02,al:[-.5,-.1,1.5],ar:[-.42,-.12,1.45]},nao:{lean:.02,al:[-.62,.62,.3],ar:[-.62,.62,.3]},vai:{lean:.06,al:[.05,.2,.4],ar:[-1.42,.55,.12]},cen:{lean:.02,al:[.02,.16,.3],ar:[-1.5,.06,.05]},liv:{lean:0,al:[.02,.16,.3],ar:[-3.02,.08,.05]}}};

@@ -1,4 +1,4 @@
-
+/* Dívidas, parcelas, juros e jogadores livres. Valores internos em unidades do jogo; a tela mostra em reais. */
 const FX=6;
 const PLC=[[0,'À vista',0],[6,'6 parcelas',.02],[12,'12 parcelas',.05],[24,'24 parcelas',.11]],PLM=[[0,'À vista',0],[12,'12 parcelas',.04],[24,'24 parcelas',.09],[48,'48 parcelas',.2]];
 const debtOf=k=>G.debts.filter(d=>d.k===k),debtT=k=>debtOf(k).reduce((a,d)=>a+d.p*d.n,0),debtW=k=>debtOf(k).reduce((a,d)=>a+d.p,0),recvT=()=>G.recv.reduce((a,r)=>a+r.p*r.n,0);

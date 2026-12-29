@@ -126,7 +126,7 @@ if(nt>.01&&max(abs(W.x),abs(W.z))<200.){vec2 e=abs(abs(mod(W.xz+192.,64.)-32.)-v
 if(m>9.5&&m<10.5)c+=b*D*vec3(1.25,1.45,.3)*(max(-dot(n,L),0.)*.4+at*.95*(1.-d));
 else if(m>27.5)c+=b*D*(.35+b)*(abs(dot(N,L))*1.55+at*.5)*step(dot(N,L)*dot(N,v),0.);
 if(a>1.5&&n.y<.92)c+=D*pow(1.-nv2,3.)*smoothstep(-.3,.6,dot(n,L))*(.05+.85*at)*(b*.7+.3)*.8;
-if(Fp.w>0.){vec3 z=W-Fp.xyz;float l=length(z);z/=max(l,.01);float cn=dot(z,Fd);c+=b*vec3(1.3,1.2,1.)*Fp.w*(smoothstep(.80,.97,cn)*.35+smoothstep(.93,.995,cn))*(.22+.78*max(dot(n,-z),0.))*3.4/(1.+l*l*.011)*smoothstep(70.,30.,l);}}
+/* farol do carro ilumina a rua de verdade */if(Fp.w>0.){vec3 z=W-Fp.xyz;float l=length(z);z/=max(l,.01);float cn=dot(z,Fd);c+=b*vec3(1.3,1.2,1.)*Fp.w*(smoothstep(.80,.97,cn)*.35+smoothstep(.93,.995,cn))*(.22+.78*max(dot(n,-z),0.))*3.4/(1.+l*l*.011)*smoothstep(70.,30.,l);}}
 #endif
 c+=lit;{float lu=dot(c,vec3(.3,.59,.11));c=mix(vec3(lu),c,.93);c=c*mix(vec3(1.),vec3(.96,.93,.87),.8*(1.-nt));vec3 e1=min(c,vec3(1.));c=mix(c,e1*e1*(3.-2.*e1)+max(c-1.,0.),.22);}float fg=clamp((f-G.x)/(G.y-G.x),0.,1.)*(m>15.5&&m<16.5?.86:m>8.5&&m<9.5?1.:.95);if(fg>.002)c=mix(c,ceuF(-v),fg);gl_FragColor=vec4(c,1.);}`));
  ['p','n','c'].forEach((x,i)=>g.bindAttribLocation(p,i,x));g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p));const u={};for(const n of['V','Y','F','L','A','D','G','T','R','Wt','Uc','Rx','Vr','Rk','Fp','Fd'])u[n]=g.getUniformLocation(p,n);if(this.g2){g.useProgram(p);g.uniform1i(g.getUniformLocation(p,'Nt'),7);g.uniform1i(u.Rx,2)}return this[nb]={p,u}};

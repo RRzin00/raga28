@@ -14,7 +14,7 @@ const M4={
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
 /* WebGL 2: os programas foram escritos no formato antigo; aqui eles são traduzidos na hora de compilar */
 const gl3=g=>{const s0=g.shaderSource.bind(g);g.shaderSource=(o,t)=>{if(!/^\s*#version/.test(t)){const v=g.getShaderParameter(o,g.SHADER_TYPE)===g.VERTEX_SHADER;t=t.replace(/#extension[^\n]*\n/g,'').replace(/\battribute\b/g,'in').replace(/\bvarying\b/g,v?'out':'in').replace(/\btexture2D\b/g,'texture');if(!v)t='out highp vec4 fragCor;\n'+t.replace(/\bgl_FragColor\b/g,'fragCor');t='#version 300 es\n'+t}s0(o,t)}};
-
+/* cor do ar na direção d: a mesma conta do céu, para o que está longe sumir dentro dele. Uc.w = 1 quando há céu de verdade */
 /* ruído por textura: uma leitura no lugar de quatro ou oito contas por ponto. O desenho é o mesmo, a placa de vídeo trabalha bem menos */
 const RUI2='uniform mediump sampler2D Nt;float NOME(vec2 p){vec2 i=floor(p),u=p-i;u=u*u*(3.-2.*u);return textureLod(Nt,(i+u+.5)*.00390625,0.).g;}\n',
  RUI3='uniform mediump sampler2D Nt;float n3(vec3 p){vec3 i=floor(p),u=p-i;u=u*u*(3.-2.*u);vec2 g=textureLod(Nt,(mod(i.xy+vec2(37.,239.)*i.z,256.)+u.xy+.5)*.00390625,0.).gr;return mix(g.x,g.y,u.z);}\n';

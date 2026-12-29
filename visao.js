@@ -1,7 +1,7 @@
 /* Visão: só vai para a tela o que a câmera enxerga.
    1. fora do campo de visão não desenha  2. atrás de prédio não desenha  3. longe, menos detalhe  4. árvore longe vira um plano com a foto dela */
 const VSO={on:1,oc:1,N:720,oq:[],T:null,hw:3.2,a0:0,LM:null,
- 
+ /* distância até onde cada camada aparece: miudezas, peças pequenas, florzinhas, árvore de verdade */
  lim(E){const k=E.lv>1?1:E.lv?.82:.62;return{d1:46*k,d2:92*k,fd:92*k,ar:80*k}}};
 VSO.H=new Float32Array(VSO.N*6);VSO.D=new Float32Array(VSO.N*6);VSO.C=new Uint8Array(VSO.N);
 {const n=VSO.N;VSO.S9=new Float32Array(n+1);VSO.C9=new Float32Array(n+1);for(let i=0;i<=n;i++){VSO.S9[i]=Math.sin(i/n*6.283185307);VSO.C9[i]=Math.cos(i/n*6.283185307)}}
@@ -102,7 +102,7 @@ float h=clamp(x*4.,-1.,1.)*.95;vec3 N=vec3(s.x*sin(h)+d.x*cos(h),0.,s.y*sin(h)+d
 k=c.rgb*(A*.8+D*max(dot(N,L)*.92+max(L.y,0.)*.2+.04,0.));gl_Position=V*vec4(w,1.);f=gl_Position.w;}`));
  g.attachShader(p,sh(g.FRAGMENT_SHADER,`precision mediump float;varying vec3 k;uniform vec3 F;uniform vec2 G;varying float f;vec3 cor(vec3 c){float l=dot(c,vec3(.3,.59,.11));c=max(mix(vec3(l),c,1.12),0.);vec3 d=min(c,vec3(1.));return mix(c,d*d*(3.-2.*d),.2)+max(c-1.,0.)*.5;}void main(){gl_FragColor=vec4(mix(cor(k),F,clamp((f-G.x)/(G.y-G.x),0.,1.)),1.);}`));
  ['p','n','c'].forEach((a,i)=>g.bindAttribLocation(p,i,a));g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p));const u={};for(let i=0;i<g.getProgramParameter(p,g.ACTIVE_UNIFORMS);i++){const n=g.getActiveUniform(p,i).name.replace('[0]','');u[n]=g.getUniformLocation(p,n)}return VSO.PT={g,p,u}};
-
+/* distância em que o torcedor de verdade vira plano */
 VSO.lt=E=>E.lv>1?50:E.lv?38:24;
 VSO.torc=(E,L)=>{const g=E.g,lm=VSO.lt(E),A=[],B=[];for(const c of L)if(EST.ve(E,c.bx,1.2)){const d=VSO.dist(E.eye,c.bx);c.pl&&!VSO.sT&&d>(c.pf?lm-4:lm)?(c.pf=1,B.push(c)):(c.pf=0,A.push(c))}
  if(A.length){const u=EST.usa(E,EST.prog(E).t);g.uniform3fv(u.Gr,EST.G.flat());g.uniform1f(u.O,EST.ola);for(const c of A)EST.des(E,c.v)}

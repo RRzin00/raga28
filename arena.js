@@ -3,7 +3,7 @@ const ARK='dfc-arena';let AR=null,SEMC=0,AON=0,ACI=0;
 const arS=()=>AR||(AR=Object.assign({v:1,fi:1500,cl:null,st:null,dia:'',ps:'Fã'},lsG(ARK,null)||{})),arG=()=>{if(AR)lsP(ARK,AR)};
 const ficN=v=>`${Math.round(v).toLocaleString('pt-BR')} ficha${Math.round(v)===1?'':'s'}`;
 /* sem carreira salva dá para jogar na Arena mesmo assim: usa uma carreira emprestada que não é gravada */
-function arPronto(){if(G)return true;SEMC=1;try{startG((CB[0]).i)}catch(e){console.warn(e);SEMC=0;return false}$('sheet').hidden=true;return true}
+function arPronto(){if(G)return true;SEMC=1;try{startG((CB.find(c=>rN(c)==='Santos')||CB[0]).i)}catch(e){console.warn(e);SEMC=0;return false}$('sheet').hidden=true;return true}
 A.arena=()=>{if(LV)return;if(!arPronto())return toast('Comece uma carreira primeiro.');AON=1;const S=arS(),c=S.cl,t=S.st;
  const pn=(a,k,h,p,s)=>`<button class="arp ${k}" data-a="${a}"><b>${h}</b><span>${p}</span><small>${s}</small></button>`;
  sheet(`<h1>Arena Raga</h1><div class="arh">${pn('cla','c1','Clubes','Crie seu clube e seu craque. Suba da 10ª até a 1ª divisão.',c?`${esc(c.n)}, ${c.div}ª divisão`:'Criar meu clube')}${pn('sut','c2','Supertime','Abra pacotinhos e monte o time com as figurinhas.',t&&t.sq?`${t.div}ª divisão, força ${suF()}`:'Abrir o primeiro pacote')}${pn('sala','c3','Com amigos','Jogue ao vivo, um contra o outro ou no mesmo time.',RD.st==='on'?`Sala ${RD.cod} aberta`:'Criar ou entrar em uma sala')}</div><p class="arf"><b>${ficN(S.fi)}</b>Você ganha fichas jogando aqui. Não tem compra com dinheiro de verdade.</p>`)};

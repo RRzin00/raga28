@@ -1,4 +1,5 @@
-
+/* Mercado dos outros clubes, calibrado com números do Transfermarkt e de relatórios da janela de 2026:
+   quanto cada liga gasta, de onde compra, quem vende, preço médio e quem não sai. Unidade: 1 = 1 milhão de euros. */
 /* gasto da liga inteira por ano */
 const MKG={en1:4600,it1:1300,de1:880,es1:860,fr1:690,en2:480,tr1:420,sa1:450,pt1:315,be1:190,nl1:180,br1:360,us1:300,mx1:180,ar1:110,sc1:105,gr1:100,it2:60,de2:60,es2:32,dk1:60,at1:50,ch1:45,ua1:40,jp1:50,kr1:22,br2:26,co1:18,cl1:12,ec1:9,uy1:7,py1:7,se1:28,no1:26,pl1:38,cz1:32,hr1:14,za1:8,au1:7,eg1:16};
 /* de que liga cada uma compra */
@@ -22,7 +23,7 @@ br2:'br2 55 br1 32 pt1 3 ar1 3 uy1 2 py1 2',sc1:'sc1 38 en1 14 en2 14 dk1 6 nl1 
 /* quem vende mais do que segura: França, Portugal, Bélgica e Holanda formam para vender */
 const MKV={fr1:1.5,pt1:1.5,be1:1.45,nl1:1.35,br1:1.25,ar1:1.3,dk1:1.35,at1:1.35,uy1:1.4,co1:1.3,ec1:1.35,py1:1.3,hr1:1.4,ua1:1.2,es2:1.4,it2:1.3,de2:1.35,en2:1.2,br2:1.3,es1:.85,it1:.95,sa1:.6,tr1:.8},LIGR=['en1','es1','it1','de1','fr1'];
 /* rivais quase nunca negociam entre si */
-const RIVN=[["Costa Rubra","Serra Bronze","Grêmio Maré Alta","Porto Celeste"],["Vila Imperial","União Itapoema","Real Aroeira"],["Barra do Farol","Pampa Verde"],["Atlético Jatobá","Operário do Ipê"],["Clube Mirante","Vento Sul"],["Onça Parda","Cruz do Engenho"],["Monte Arara","Santa Aurélia"],["Valdemar CF","Atlético Montearén","Costa Alba"],["Harrowmere","Eastmarch"],["Wexcombe Town","Thornwick United","Kingsmoor"],["Thornwick United","Silverdale"],["Virtus Porto Vecchio","Rocca Azzurra"],["Aurora Laguna","Rocca Azzurra"],["Castelmarino","Atletica Sirena"],["União Serra Alta","Académico de Alvor","Vale Formoso SC"],["Ferro del Sur","Atlético Quebracho"],["Glenmorrow","Kirkwater Thistle"],["Boğazkale SK","Anadolu Yıldızı","Kartaltepe"],["Olympique Valmont","AS Roquebrune Nord"],["FC Molenveen","SV Waterland"],["Atlético Guadalén","Altamira CF"]];
+const RIVN=['Flamengo,Vasco,Fluminense,Botafogo','Palmeiras,Corinthians,São Paulo','Grêmio,Internacional','Cruzeiro,Atlético-MG','Bahia,Vitória','Athletico-PR,Coritiba','Ceará,Fortaleza','Real Madrid,Barcelona,Atlético de Madrid','Arsenal,Tottenham','Manchester United,Liverpool,Manchester City','Liverpool,Everton','Milan,Inter','Juventus,Inter','Roma,Lazio','Benfica,FC Porto,Sporting CP','Boca Juniors,River Plate','Celtic,Rangers','Galatasaray,Fenerbahçe,Beşiktaş','Paris Saint-Germain,Marseille','Ajax,Feyenoord','Sevilla,Real Betis'].map(x=>x.split(','));
 const rivN=(a,b)=>{const x=rN(CB[a]),y=rN(CB[b]);return RIVN.some(r=>r.includes(x)&&r.includes(y))};
 /* peso do clube para o jogador: força, liga e tamanho */
 const prest=c=>cs(c)+2*Math.log((LRV[CB[c].lg]||8)/8)+2.2*Math.log(Math.max(1,REV0[c])/8);

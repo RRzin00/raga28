@@ -2,7 +2,7 @@
 const SUK=[['Pacote do Bairro',400,4,58,75,68,.004,'#2f6b3a'],['Pacote da Série A',1200,5,69,82,77,.012,'#1f4a86'],['Pacote Dourado',3500,5,75,87,82,.04,'#a87412'],['Pacote Brilhante',9000,5,79,94,86,.35,'#7a2335'],['Seleção da Semana',6000,3,76,90,84,.22,'#17171c']];/* nome, fichas, quantas, de, até, garantia, chance de brilhante, cor */
 const suS=()=>arS().st,suRa=f=>f.me?'me':f.b===2?'sr':f.b?'br':f.o>=80?'ou':f.o>=72?'pr':'co',SURN={co:'Comum',pr:'Prateada',ou:'Dourada',br:'Brilhante',sr:'Seleção da Semana',me:'Seu craque'},suVal=f=>f.me?0:Math.round((f.b===2?2.3:f.b?1.7:1)*8*Math.pow(1.17,f.o-60)/5)*5+5;
 const suFi=id=>suS().fig.find(f=>f.id===id),suN=()=>suS().sq.ids.map(suFi),suOk=()=>{const s=suS();return!!(s&&s.sq&&suN().every(Boolean))};
-
+/* sorteio: escolhe a força primeiro e depois um jogador de verdade do jogo com aquela força */
 let SUP=null;const suPl=()=>{if(SUP&&SUP.G===G&&SUP.w===G.wk)return SUP.L;const L=[];for(const p of PL)if(p.c>=0&&CB[p.c]&&!CB[p.c].tmp&&p.o>=56&&!pcIs(p)&&!/\d/.test(rN(p)))(L[p.o]=L[p.o]||[]).push(p);SUP={G,w:G.wk,L};return L};
 /* Seleção da Semana: 11 jogadores em alta, iguais para todo mundo, que mudam toda segunda-feira */
 let SUW=null;const suWk=()=>Math.floor((Date.now()/864e5+3)/7);function suSem(){const k=suWk();if(SUW&&SUW.k===k&&SUW.w===(SUP&&SUP.w))return SUW;const L=suPl(),r=rnd(k*7919%99991),u=new Set(),O=slots('4-3-3').map(([p])=>{for(let t=0;t<400;t++){const o=78+(r()*11|0),A1=(L[o]||[]).filter(q=>q.p===p&&!u.has(q.n));if(A1.length){const q=A1[r()*A1.length|0];u.add(q.n);return{id:-100-u.size,n:q.n,p,o:Math.min(97,q.o+4+(r()*3|0)),lc:q.c,b:2}}}return null}).filter(Boolean);return SUW={k,w:SUP&&SUP.w,L:O}}
@@ -12,7 +12,7 @@ const suPac=k=>{const[, ,n,a,b,g,br]=SUK[k],sm=k===4?.6:0,L=[suSo(g,b,br,sm)];wh
 function suEn(F=suN()){let t=0;const e=F.map((f,i)=>{if(!f)return 0;const c=CB[f.lc];let v=0;F.forEach((g,j)=>{if(!g||i===j)return;if(g.lc===f.lc)v+=2;else if(c&&CB[g.lc]&&CB[g.lc].lg===c.lg)v+=1});return Math.min(5,v)});for(const v of e)t+=v;return{e,t:Math.round(t/55*100)}}
 const suBo=()=>Math.round(suEn().t/34),suF=()=>{const F=suN().filter(Boolean);return F.length?Math.round(F.reduce((a,f)=>a+f.o,0)/11)+(F.length===11?suBo():0):0};
 let suT2=0;const suT=()=>suT2?suT2():suT1(),suT1=()=>{const s=suS(),b=suBo(),u=new Set(),N=[1,2,3,4,6,5,8,10,7,9,11,12,13,14,15,16];return{n:s.n,c1:s.c1,c2:s.c2,esx:s.esx,fm:s.sq.fm,sq:suN().map((f,i)=>{let n=f.n;while(u.has(n))n+=' 2';u.add(n);return jgCp({n,p:f.p,o:Math.min(97,f.o+b),e:1,c:-9},{lc:f.lc,nu9:N[i]})})}};
-
+/* rival: outro supertime, com craques de verdade na força da divisão */
 const suRv=()=>{const s=suS(),r=rnd(hash(`su${s.se}/${s.t}/${s.R.length}`)%99991),L=suPl(),f=64+(10-s.div)*2.45+(r()*3-1.5),fm=['4-3-3','4-4-2','4-2-3-1'][r()*3|0],u=new Set(),D=['Caio','Duda','Rafa','Nina','Beto','Lia','Guga','Tati','Zeca','Bia','Juca','Malu','Téo','Manu','Vini','Kika'],sq=slots(fm).map(([q],i)=>{for(let t=0;t<60;t++){const o=clamp(Math.round(f+(r()*7-3.5)-(t>30?2:0)),57,93),A1=(L[o]||[]).filter(p=>p.p===q&&!u.has(p.n));if(A1.length){const p=A1[r()*A1.length|0];u.add(p.n);return jgCp({n:p.n,p:q,o:p.o,e:1,c:-9},{lc:p.c})}}return arElen('sr'+i,f).find(p=>p.p===q)}),a=r()*ARC.length|0;return{n:`Supertime de ${D[r()*D.length|0]}`,c1:ARC[a],c2:ARC[(a+3)%ARC.length],fm,sq}};
 /* ---------- pinta as cartas que aparecem na tela, uma por quadro, e solta as que saíram ---------- */
 const SUQ=[];let SUX=0,SUI=null;

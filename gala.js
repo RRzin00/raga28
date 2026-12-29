@@ -1,4 +1,4 @@
-
+/* Filmes curtos: Noite de Gala (Bola de Ouro, The Best e Chuteira de Ouro), avião e apresentação de reforços. */
 /* ---------- motor dos filmes: uma lista de tomadas, com troca suave, legenda e escolha ---------- */
 const FLM={q:[],a:null},FSET={},FLX=[];
 const flT=(f,w=1024,h=512)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=V.E.tex(c);FLX.push(t);return t};
@@ -64,7 +64,7 @@ const vooT=(rumo,o={})=>{const c=o.c||C(),leg={s:o.s||'Viagem',t:rumo,c:o.cc||c}
  L.push({T:o.so?3:3.2,env:cu,cam:(k,s)=>{const a=.5+s*.2;return[[24*Math.cos(a),5.5-k*2,24*Math.sin(a)],[0,0,0],.72]},cap:o.so==='volta'?{s:'A caminho',t:rumo,c:o.cc||c}:null,on:()=>SFX.toca&&SFX.toca('vento',.5,{b:'efe',ate:3,cai:.5}),f(S,t){AVI.nuv(t);AVI.voa(0,Math.sin(t*1.3)*.25,0,0,Math.sin(t*.9)*.02,Math.sin(t*.8)*.05,c,{trem:0})}});
  if(o.so!=='ida')L.push({T:3.4,set:'pista',env:cu,on:()=>SFX.toca&&SFX.toca('jato',.6,{ate:3.2,cai:.8}),cam:(k,s)=>{const x=-78+s*34-s*s*2.7;return[[14,3,36],[x+3,3+Math.max(0,1.5-s)*4,0],.64]},f(S,t,k,s){const x=-78+s*34-s*s*2.7,h=Math.max(0,1.5-s);AVI.voa(x,3.15+h*h*6,0,Math.PI/2,h>0?-.09*Math.min(1,h*2)+0:0,0,c,{som:h<1.2?1:0});if(s>1.5&&s<2.6)for(const q of[-2.5,2.5])AVI.fum([x-3,.3,q],s)}});return L};
 /* ---------- premiação ---------- */
-const PRZN={b:'Craque de Ouro',t:'Melhor do Ano',c:'Artilheiro de Ouro'},GRZL=()=>LG.filter(l=>l.d===1&&l.id!=='zz1').map(l=>[l.id,l.cl.slice().sort((a,b)=>cs(b)-cs(a)).slice(0,8).reduce((a,c)=>a+cs(c),0)/8]).sort((a,b)=>b[1]-a[1]).slice(0,9).map(x=>x[0]);
+const PRZN={b:'Bola de Ouro',t:'The Best',c:'Chuteira de Ouro'},GRZL=()=>LG.filter(l=>l.d===1&&l.id!=='zz1').map(l=>[l.id,l.cl.slice().sort((a,b)=>cs(b)-cs(a)).slice(0,8).reduce((a,c)=>a+cs(c),0)/8]).sort((a,b)=>b[1]-a[1]).slice(0,9).map(x=>x[0]);
 /* corrida de cada prêmio agora: listas [jogador, pontos, texto] */
 function corrida(){const A0=PL.filter(p=>p.c>=0&&CB[p.c]),nota=p=>p.gl*(.5+cs(p.c)/160)+p.o*.6,cam=new Set((G.cups||[]).filter(c=>c.al.length===1).map(c=>c.al[0])),lid={};for(const l of LG)if(l.d===1&&l.id!=='zz1'&&G.tb[l.id])lid[rank(l.id)[0]]=1;const g=p=>`${p.gl} gol${p.gl===1?'':'s'}`,top=(L,f,t)=>L.map(p=>[p,f(p),t(p)]).sort((a,b)=>b[1]-a[1]).slice(0,5),gr=new Set(GRZL().concat(C().lg));
  return{b:top(A0,nota,g),t:top(A0.filter(p=>p.o>74),p=>p.o*1.5+p.gl*(.3+cs(p.c)/330)+(lid[p.c]?5:0)+(cam.has(p.c)?6:0),p=>`nota ${p.o}${lid[p.c]?', líder na liga':''}`),c:top(A0.filter(p=>gr.has(CB[p.c].lg)&&p.gl),p=>p.gl+p.o/1000,g)}}

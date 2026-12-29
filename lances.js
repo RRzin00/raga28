@@ -1,5 +1,5 @@
 /* Lances: botões Adiantar e Marcar, deslizes de Passar e Chutar, mira do chute no gol e guia dos comandos. */
-
+/* desvio de cada atributo da ficha em relação ao geral; na carreira de jogador usa os seus de verdade */
 const atD=p=>{if(!p)return{ve:0,te:0,fs:0,fi:0};if(p.at4)return p.at4;if(G&&G.pc&&p.i===G.pc.i){const a=G.pc.at,q=k=>Math.max(-10,Math.min(10,a[k]-p.o));return{ve:q('ve'),te:q('te'),fs:q('fs'),fi:q('fi')}}const h=hash(rN(p)),q=k=>Math.max(-9,(h>>k)%9-4)+2;return{ve:q(0),te:q(4),fs:q(8),fi:q(12)}};
 const LNC={tn:['','Colocado','Rasteiro','Cavadinha'],
 /* alvo desenhado no gol enquanto a força carrega: o tamanho mostra o quanto pode errar */

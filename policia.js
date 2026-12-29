@@ -1,4 +1,4 @@
-
+/* Colisões de verdade (carros, motos, ônibus e pessoas) e perseguição policial com 5 estrelas. */
 /* cada veículo vira uma fila de círculos no sentido do comprimento */
 const cirV=(x,z,ry,len,r)=>{const n=Math.max(2,Math.ceil((len-2*r)/1.5)+1),o=[],h=len/2-r;for(let i=0;i<n;i++){const u=-h+2*h*i/(n-1);o.push([x+Math.sin(ry)*u,z+Math.cos(ry)*u])}return o},
 /* maior sobreposição entre dois conjuntos; a normal aponta de B para A */

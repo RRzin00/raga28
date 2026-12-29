@@ -46,7 +46,7 @@ BKP.abre=async ir=>{let rl=0;try{BKP.abreDB();BKP.m0=lsG(K0+'-meta',{})||{};/* f
  const ru=[],vz=!bkL(K0)&&!bkL(K0+'-jog');for(const k of['d','j']){const s=bkL(bkC(k));if(s?!bkSo(s):BKP.m0[k]||vz)ru.push([k,s])}if(vz&&!bkR('x'))ru.push(['x',null]);
  if(ru.length){await BKP.abreDB(BKP.m0.d||BKP.m0.j||!vz?5e3:1500);const T=[];if(BKP.ok)for(const[k,s]of ru){const x=bkAp(k);for(const h of BKP.H.filter(h=>h.k===k&&h.t>x).slice(0,4))try{const d=await bkTx('readonly',(a,b)=>b.get(h.id)),t=await bkU(h.z,d);if(bkH(t)!==h.s||k!=='x'&&!bkSo(t))continue;T.push([h,t,!!s]);break}catch{}}
   if(T.length){const m0=NMS.m;bkPoeT(T);for(const[h]of T)BKP.m0[h.k]={h:h.t};if(T.some(q=>q[0].k!=='x')){BKP.vo=T.some(q=>q[2])?2:1}const nm=(lsG(NMK,{})||{}).m||m0;if((T.some(q=>q[0].k==='x')||nm!==m0)&&!sessionStorage.getItem('dfc-rl')){sessionStorage.setItem('dfc-rl',BKP.vo||'0');rl=1}}}}catch(e){console.warn('backup',e)}if(rl)return location.reload();try{const v=sessionStorage.getItem('dfc-rl');if(v){sessionStorage.removeItem('dfc-rl');BKP.vo=BKP.vo||+v}}catch{}ir()};
-
+/* várias de uma vez: num aparelho vazio, os nomes (inventados ou reais) voltam do jeito que estavam */
 const bkLj=()=>typeof CB!=='undefined'&&CB&&CB.length&&!NMC.length;
 function bkPoeT(T){const so=!bkL(K0)&&!bkL(K0+'-jog')&&!bkR('x');for(const[h,s]of T)bkPoe(h.k,s,h);const q=T[0][0].m.q;if(so&&q&&q!==NMS.m&&!T.some(z=>z[0].k==='x')&&!bkLj())lsP(NMK,{...NMS,m:q})}
 const bkSo=s=>{try{const o=JSON.parse(s);return!!(o&&o.G&&o.P&&o.L)}catch{return false}};

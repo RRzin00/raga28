@@ -1,4 +1,4 @@
-
+/* Frota: carrocerias novas, rodas diferentes e motos de verdade. Marcas inventadas. */
 const fB=(b,p,s,c,ry=0,em=0,rx=0,rz=0)=>b.add('box',p,s,c,ry,em,rx,rz),fC=(b,p,s,c,ry=0,em=0,rx=0,rz=0)=>b.add('cyl',p,s,c,ry,em,rx,rz);
 const F1=[1,1,1],F0=[0,0,0],CRO=[.78,.8,.84],PRT=[.05,.05,.055],GRA=[.2,.21,.23],OUR=[.85,.62,.2],COU=[.42,.23,.12];
 /* só entra na lataria (parte 1) quem deve receber a cor do carro */

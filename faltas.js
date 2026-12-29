@@ -1,4 +1,4 @@
-
+/* Faltas: barreira de verdade, com corpo e pulo, batida com a mesma física da bola do jogo, escolha do batedor e bola levantada na área. Também a mira do computador nos lances parados. */
 const FLT={T:15,gz:.55,G:[5.5,1.5],E:[4.6,2.1,1.35],U:.55,/* corrida até a bola */
  perto:(xd,z)=>{const D=Math.hypot(52.5-xd,z);return D>16&&D<32&&Math.abs(z)<25&&xd>18}};
 {const S=Sim.prototype,H=Math.hypot,R=Math.random,cl=(v,a,b)=>v<a?a:v>b?b:v,gs=()=>(R()+R()+R()-1.5)*1.1,GA=.11;
