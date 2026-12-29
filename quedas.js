@@ -1,0 +1,33 @@
+/* Quedas e grau: bater em carro a pé ou de moto derruba você, e o grau ficou fácil de equilibrar. */
+/* o tombo tem dois jeitos: 'tras' bate e cai de costas, 'voa' passa por cima do carro e rola no chão */
+const QDA={T:{tras:2.5,voa:3.1},
+ cai(k,vx,vz,tx,f=5){if(W.tb>0||W.ko>0||W.fly||!isFinite(vx+vz))return false;W.tbk=k;W.tbT=QDA.T[k];W.tb=W.tbT;W.tbx=vx;W.tbz=vz;W.tbf=Math.min(1.35,.55+f*.05);W.pq9=0;W.v=0;W.pu=0;W.rol=0;W.aga=0;W.run=W.cor=0;W.em=null;W.emo=0;typeof corU==='function'&&corU();typeof agaU==='function'&&agaU();
+  SFX.burst(170,.24,.75,0,'lowpass');SFX.burst(1900,.14,.28,.03,'highpass');buzz(f>9?[70,40,110]:[50,30,60]);abalo(Math.min(.8,.25+f*.05));if(tx)toast(tx);return true},
+ /* pose e deslocamento de cada instante */
+ pose(){const T=W.tbT||2.4,t=W.tb,u=T-t;if(W.tbk!=='voa')return{P:caiP(t,T),y:u<.42?.34*Math.sin(u/.42*Math.PI):0,z:0};
+  if(u<.86){/* cambalhota no ar: gira em volta da cintura */const a=u/.86,R1=4.78*(a*a*(3-2*a)),h=.95*(1-a)+.24*a+W.tbf*Math.sin(a*Math.PI),k=Math.sin(a*Math.PI);return{P:{rx:R1,al:[-1.1-1.2*k,.75,.45],ar:[-.7-1.5*k,.85,.5],ll:[-.45-.7*k,.5+.9*k],lr:[.1-.5*k,.35+.8*k],hd:[0,.2]},y:h-.9*Math.cos(R1),z:-.9*Math.sin(R1)}}
+  const P=caiP(Math.min(t,T-.4),T),q=Math.max(0,1-(u-.86)*2.4);/* ainda escorrega e chacoalha um pouco */P.ll=[-.35-.3*q*Math.sin(u*17),.5+.3*q];P.lr=[-.1+.3*q*Math.cos(u*15),.25+.3*q];return{P,y:u<1.1?.1*Math.sin((u-.86)/.24*Math.PI):0,z:-.9*Math.sin(4.78)*Math.max(0,1-(u-.86)/.5)}},
+ desenha(E,k){const q=QDA.pose(),x=W.x+Math.sin(W.ry)*q.z,z=W.z+Math.cos(W.ry)*q.z,u=(W.tbT||2.4)-W.tb;if(W.tbk==='voa'&&u>.86&&!W.pq9){W.pq9=1;SFX.burst(130,.2,.6,0,'lowpass');buzz(40);typeof POEI!=='undefined'&&POEI.sol&&0}
+  E.man(x,(W.gy||0)+q.y,z,W.ry,0,0,k,{P:q.P})}};
+/* enquanto cai, o corpo continua na direção da batida e vai parando */
+{const b0=batidas;batidas=function(C,life,d){const t0=W.tb;b0(C,life,d);if(!(W.tb>0)||W.inCar||W.fly||parado()||!W.tbk){if(!(W.tb>0))W.tbk=0;return}const u=(W.tbT||2.4)-W.tb,L=W.tbk==='voa'?1.5:.7,k=u<L?(1-u/L):0;/* o empurrão antigo já andou uma parte */if(k>0){const f=d*(W.tbk==='voa'?2.6:1.2)*k,x=W.x+W.tbx*f,z=W.z+W.tbz*f;if(W.free(x,W.z,.4))W.x=x;else W.tbx*=-.3;if(W.free(W.x,z,.4))W.z=z;else W.tbz*=-.3}
+  /* a moto escorrega deitada */if(W.mtb>1.6&&W.msx!==undefined){const g=d*(W.mtb-1.6),x=W.cx+W.msx*g,z=W.cz+W.msz*g;if(W.free(x,z,.7)){W.cx=x;W.cz=z;W.cry+=W.msr*g}}}}
+/* ---------- moto: qualquer pancada em carro joga você longe ---------- */
+tombo=function(tx,f){const m=W.moto;if(!m||W.tb>0)return;const v=Math.max(3,Math.abs(f??W.mpv??W.v)),a=W.ry,s=Math.sin(a),c=Math.cos(a),pr=/para trás/.test(tx||'');W.gra=W.grv=W.grt=0;grS(0);W.cx=W.x;W.cz=W.z;W.cry=a;A.ride();W.ry=W.yaw=a;W.v=0;
+ W.msx=s*Math.min(9,v*.55);W.msz=c*Math.min(9,v*.55);W.msr=(Math.random()-.5)*1.6;W.mtb=3.4;W.tb=0;if(pr)QDA.cai('tras',s*2.4,c*2.4,tx,v);else QDA.cai('voa',s*Math.min(6.5,v*.42),c*Math.min(6.5,v*.42),tx||'Você caiu da moto!',v);fagulha(W.cx,W.cz);if(!W.rent)Lf().dmg=Math.min(100,Lf().dmg+4+v*.4);add(-3,-5)};
+/* a pé: correndo contra um carro na rua você cai; andando devagar, só encosta. No seu carro e nos estacionados, só cai quem vem disparado */
+QDA.pe=(C,life)=>{if(W.inCar||W.fly||W.tb>0||W.ko>0||W.pu>.3||parado())return;const v=W.v,s=Math.sin(W.ry),c=Math.cos(W.ry);if(v<4.4)return;const x=W.x+s*.3,z=W.z+c*.3,V9=(X,Z,R,len,r,on,mn=4.4)=>{if(v<mn||X===undefined||Math.abs(X-W.x)>len/2+2||Math.abs(Z-W.z)>len/2+2)return false;const h=toca([[x,z]],.46,cirV(X,Z,R,len,r),r);if(!h)return false;const fe=-v*(s*h.x+c*h.z);if(fe<3.4)return false;QDA.cai('tras',h.x*fe*.42,h.z*fe*.42,pick1(['Você deu de cara com o carro!','Trombou no carro e caiu!','Olha o carro! Você caiu.']),fe);add(-2,-3);if(on)SFX.tone(420,.35,.12,'square',0),SFX.tone(420,.35,.12,'square',0,.5);return true};
+ for(const q of C.cars)if(V9(q.X,q.Z,q.R,q.t==='bus'?10.4:4.4,q.t==='bus'?1.25:.92))return;for(const k of C.park)if(k[1]<.9&&V9(k[0],k[2],k[3],ehM(k[5])?2.1:4.4,ehM(k[5])?.42:.92,1,6.4))return;
+ if((W.rent||life.car)&&!(W.mtb>0)){const m=MOTO[(W.rent||CARS[life.car.m]).t];if(V9(W.cx,W.cz,W.cry,m?2.1:4.5,m?.42:.95,0,6.4))return}for(const q of W.pol||[])if(V9(q.x,q.z,q.ry,4.6,.95))return};
+{const b0=batidas;batidas=function(C,life,d){QDA.pe(C,life);const mt=W.moto,v0=Math.abs(W.v),a0=W.ry;b0(C,life,d);if(mt&&W.inCar&&W.moto&&!(W.tb>0)){const dv=v0-Math.abs(W.v);if(dv>2.6&&v0>4.5||W.btp>.4&&dv>1.8&&v0>4.5)tombo(pick1(['Bateu no carro e voou da moto!','Batida! Você passou por cima do carro.','A moto parou, você não!']),v0)}}}
+/* ---------- grau: segure que a moto sobe e fica no ponto; quanto mais tempo, mais ela balança ---------- */
+const GRP0=1;
+grau=function(d,life){const L=life;W.gra=W.gra||0;W.grv=W.grv||0;const pv=W.mpv??Math.abs(W.v),v=Math.abs(W.v);W.mpv=v;if(pv-v>3.4&&pv>5&&!W.hb){tombo('Batida! Você voou da moto.',pv);return}
+ const h=W.grh&&W.v>-.5&&!W.hb,br=W.keys.s||W.ped<0||W.hb;if(h){/* o acelerador vem junto */const mx=10+Math.min(5,(W.grt||0)*.8);if(W.v<mx)W.v+=Math.min(mx-W.v,8.5*d)}
+ if(h&&W.v>2.2||W.gra>0){const t=W.grt||0,A1=.1+Math.min(1.5,Math.max(0,t-2.5)*.085),bal=(Math.sin(t*1.9)+.6*Math.sin(t*3.3+1))*A1+Math.max(0,t-5)*.045;
+  if(h)W.grv+=((GRP0-W.gra)*9-W.grv*4.2+bal*2.6)*d;else W.grv+=(-3.1*Math.max(.35,W.gra)-W.grv*1.4)*d;if(br)W.grv-=8*d;if(W.v<1.5)W.grv-=5*d;W.gra+=W.grv*d;if(W.gra>.18)W.grt=t+d;
+  /* raspa a rabeta no chão quando passa do ponto */if(W.gra>1.16&&v>4&&!(W.gfs>0)){W.gfs=.12;W.fx={x:W.x-Math.sin(W.ry)*.95,z:W.z-Math.cos(W.ry)*.95,t:.3};SFX.burst(3200,.08,.16,0,'highpass')}W.gfs=Math.max(0,(W.gfs||0)-d);
+  /* a rua comemora */if(W.grt>1.6&&CT&&CT.ped&&!((W.gpd=(W.gpd||0)-d)>0)){W.gpd=.5;for(const q of CT.ped)if(q.px!==undefined&&!(q.cai>0)&&!(q.su>0)&&Math.hypot(q.px-W.x,q.pz-W.z)<15){q.su=1.6;q.jx=q.ox||0;q.jz=q.oz||0}if(W.grt>3&&!W.gpl){W.gpl=1;SFX.toca&&SFX.toca('palmas',.35,{b:'tor',ate:2,cai:.8})}}
+  if(W.gra>1.5){tombo('Passou do ponto e caiu para trás!',W.v);return}
+  if(W.gra<=0){const s=W.grt||0;W.gra=0;W.grv=0;W.grt=0;W.gpl=0;if(s>.6)SFX.burst(300,.14,.4,0,'lowpass');if(s>=1.5){const r=s>(L.grau||0)+.05;if(r)L.grau=Math.round(s*10)/10;const pq=cS().pq;pq.gr=(pq.gr||0)+1;if(pq.gr<9){add(Math.min(4,1+s*.3),0,.1);L.fama=clamp((L.fama||0)+Math.min(1,s*.08),0,100)}toast(`Grau de ${s.toFixed(1).replace('.',',')} s!${r?' Novo recorde!':` Recorde: ${String(L.grau).replace('.',',')} s`}`);if(r)SFX.cash()}}}
+ const b=$('grb');if(b){const p=clamp(W.gra/1.5,0,1);if(Math.abs((b._p??-1)-p)>.02){b._p=p;b.style.setProperty('--p',p);b.classList.toggle('per',W.gra>1.22);b.firstChild.textContent=W.grt>.3?W.grt.toFixed(1).replace('.',',')+' s':'Grau'}}};
