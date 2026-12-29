@@ -1,5 +1,5 @@
 /* Menu principal: cidade em 3D ao fundo, as duas carreiras e atalhos. */
-const VERS='Versão 76',META=K0+'-meta';let MN=0;
+const VERS='Versão 77',META=K0+'-meta';let MN=0;
 const metaR=()=>{try{const m=JSON.parse(localStorage.getItem(META))||{};for(const[k,K]of[['d',K0],['j',K0+'-jog']]){const s=localStorage.getItem(K);if(!s)delete m[k];else if(!m[k]){const g=JSON.parse(s).G;m[k]={c:CB[g.me].n,i:g.me,a:g.ano,w:g.wk+1,n:g.name,p:g.pc?1:0}}}return m}catch{return{}}};
 {const S0=save;save=function(){if(SEMC)return;if(G&&!G.bk)G.bk=Math.random().toString(36).slice(2,9);S0();if(!G)return;try{const m=JSON.parse(localStorage.getItem(META))||{},p=PC();m[G.pc?'j':'d']={c:C().n,i:G.me,a:G.ano,w:G.wk+1,n:p?p.n:G.name,o:p?p.o:Math.round(cs(G.me)),t:G.tit.length,b:G.bk,h:Date.now()};m.ul=G.pc?'j':'d';localStorage.setItem(META,JSON.stringify(m))}catch{}BKP.mudou(G.pc?'j':'d')}}
 /* cena do menu: dirigente, craque e carro na porta do clube */

@@ -9,7 +9,7 @@ S.agil=function(p){return p===this.u||this.HU&&this.hu(p)?1.1:this.ia(p.k)?[.74,
 S.conduz=function(o,dt){const b=this.b,E=this.es(o)[0],a=this.ab(o);let rx=b.x-o.x,rz=b.z-o.z,l=H(rx,rz);
  const V=H(b.vx,b.vz),q=(1.3+.36*V)*dt;if(V<=q)b.vx=b.vz=0;else{b.vx*=1-q/V;b.vz*=1-q/V}b.x+=b.vx*dt;b.z+=b.vz*dt;b.y=GA;o.tt=(o.tt??9)+dt;rx=b.x-o.x;rz=b.z-o.z;l=H(rx,rz);
  const qx=o.qx||0,qz=o.qz||0,w=H(qx,qz),D=w>.7?[qx/w,qz/w]:[Math.sin(o.ry),Math.cos(o.ry)],vm=Math.max(w,o.v*.5),vira=o.td?Math.acos(cl(D[0]*o.td[0]+D[1]*o.td[1],-1,1)):9;
- /* rt: há quanto tempo ele corre no mesmo rumo. Virando ou cercado, toques curtos e bola colada; reto e solto, toques longos */if(vira>.3)o.rt=0;else o.rt=(o.rt||0)+dt;const lon=cl((o.rt-.12)/.4,0,1)*cl((o.v-4.6)/1.8,0,1)*(o.col?.35:1),per=.13+lon*(.17+(Math.min(vm,8.4)-3.4)*(.108-E*.008)),al=.86+E*.025,frente=rx*D[0]+rz*D[1];
+ /* rct: há quanto tempo ele corre no mesmo rumo. Virando ou cercado, toques curtos e bola colada; reto e solto, toques longos */if(vira>.3)o.rct=0;else o.rct=(o.rct||0)+dt;const lon=cl((o.rct-.12)/.4,0,1)*cl((o.v-4.6)/1.8,0,1)*(o.col?.35:1),per=.13+lon*(.17+(Math.min(vm,8.4)-3.4)*(.108-E*.008)),al=.86+E*.025,frente=rx*D[0]+rz*D[1];
  if(l<al&&(o.tt>=per||vira>.3||frente<.12&&w>1&&o.tt>.08||l<.24&&w>1&&o.tt>.08)){
   /* onde ele vai estar no próximo toque */
   const T=per,n=Math.ceil(T/.05),h=T/n,ag=this.agil(o);let x=o.x,z=o.z,vx=o.vx,vz=o.vz;for(let i=0;i<n;i++){[vx,vz]=this.acel(o,vx,vz,qx,qz,h,ag);x+=vx*h;z+=vz*h}
